@@ -1,0 +1,37 @@
+{
+  "versionCode": 29,
+  "versionName": "3.8",
+  "size": 706039,
+  "sha256": "20c8a3336484b96db05d436025bc2427e8448245a8c5302d21288ee41e134d6c",
+  "changelog": "新增应用内更新系统：启动每天首次与进入工具页自动检查更新，有新版弹透明磨砂更新弹窗，弹窗内下载（进度条+已下载MB/总量MB+百分比+速度，可取消，分片断点续传），下载完 SHA-256 校验、验包名/签名/versionCode 后经系统安装器覆盖安装。更新弹窗按定版标准做透明磨砂（实色72%、磨砂39px、遮罩85%、圆角27px、宽92%、饱和140%、阴影50%、遮罩磨砂0px、居中），底下内容透出、滚动跟刷。其余功能与 v3.7 一致。",
+  "parts": [
+    "https://cdn.jsdelivr.net/gh/pubgswl2005-svg/AI-wealth-assistant@main/app-manager-update/apk/app-manager-v3.8.apk.b64.00",
+    "https://cdn.jsdelivr.net/gh/pubgswl2005-svg/AI-wealth-assistant@main/app-manager-update/apk/app-manager-v3.8.apk.b64.01",
+    "https://cdn.jsdelivr.net/gh/pubgswl2005-svg/AI-wealth-assistant@main/app-manager-update/apk/app-manager-v3.8.apk.b64.02",
+    "https://cdn.jsdelivr.net/gh/pubgswl2005-svg/AI-wealth-assistant@main/app-manager-update/apk/app-manager-v3.8.apk.b64.03",
+    "https://cdn.jsdelivr.net/gh/pubgswl2005-svg/AI-wealth-assistant@main/app-manager-update/apk/app-manager-v3.8.apk.b64.04",
+    "https://cdn.jsdelivr.net/gh/pubgswl2005-svg/AI-wealth-assistant@main/app-manager-update/apk/app-manager-v3.8.apk.b64.05",
+    "https://cdn.jsdelivr.net/gh/pubgswl2005-svg/AI-wealth-assistant@main/app-manager-update/apk/app-manager-v3.8.apk.b64.06",
+    "https://cdn.jsdelivr.net/gh/pubgswl2005-svg/AI-wealth-assistant@main/app-manager-update/apk/app-manager-v3.8.apk.b64.07"
+  ],
+  "partsAlt": [
+    "https://raw.githubusercontent.com/pubgswl2005-svg/AI-wealth-assistant/main/app-manager-update/apk/app-manager-v3.8.apk.b64.00",
+    "https://raw.githubusercontent.com/pubgswl2005-svg/AI-wealth-assistant/main/app-manager-update/apk/app-manager-v3.8.apk.b64.01",
+    "https://raw.githubusercontent.com/pubgswl2005-svg/AI-wealth-assistant/main/app-manager-update/apk/app-manager-v3.8.apk.b64.02",
+    "https://raw.githubusercontent.com/pubgswl2005-svg/AI-wealth-assistant/main/app-manager-update/apk/app-manager-v3.8.apk.b64.03",
+    "https://raw.githubusercontent.com/pubgswl2005-svg/AI-wealth-assistant/main/app-manager-update/apk/app-manager-v3.8.apk.b64.04",
+    "https://raw.githubusercontent.com/pubgswl2005-svg/AI-wealth-assistant/main/app-manager-update/apk/app-manager-v3.8.apk.b64.05",
+    "https://raw.githubusercontent.com/pubgswl2005-svg/AI-wealth-assistant/main/app-manager-update/apk/app-manager-v3.8.apk.b64.06",
+    "https://raw.githubusercontent.com/pubgswl2005-svg/AI-wealth-assistant/main/app-manager-update/apk/app-manager-v3.8.apk.b64.07"
+  ],
+  "partSizes": [
+    117674,
+    117674,
+    117674,
+    117674,
+    117674,
+    117674,
+    117674,
+    117670
+  ]
+}
