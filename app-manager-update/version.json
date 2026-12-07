@@ -2,7 +2,7 @@
   "versionCode": 30,
   "versionName": "3.9",
   "size": 706039,
-  "sha256": "39325977a39a029c96db79f048cf64c0734270d8c4e7ed8966fb4a0148e17913",
+  "sha256": "ce043864746ee4d2b21e6b98ec0f7334ec3bb29b3c5c5add316a0d017b7ffa22",
   "changelog": "更新通道测试小版本：实用工具页「检查更新」卡片副标题新增「更新通道已就绪」提示；本次发布用于验证 v3.8 内置的应用内更新推送链路（启动自动检查、新版弹窗、下载进度、SHA-256 校验、同签名覆盖安装）。其余功能与 v3.8 一致。",
   "parts": [
     "https://cdn.jsdelivr.net/gh/pubgswl2005-svg/AI-wealth-assistant@main/app-manager-update/apk/app-manager-v3.9.apk.b64.00",
