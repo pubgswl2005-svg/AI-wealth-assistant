@@ -15,15 +15,19 @@ body::after{z-index:-1;inset:0;background:linear-gradient(180deg,rgba(255,255,25
 @keyframes jelly{0%{opacity:0;transform:translateY(26px) scale(.92)}55%{opacity:1;transform:translateY(-5px) scale(1.035)}78%{transform:translateY(2px) scale(.985)}100%{opacity:1;transform:translateY(0) scale(1)}}
 .wrap{width:100%;max-width:720px;margin:0 auto}
 .glass{background:linear-gradient(145deg,rgba(255,255,255,.62),rgba(255,255,255,.20) 55%,rgba(255,255,255,.34));-webkit-backdrop-filter:blur(26px) saturate(185%);backdrop-filter:blur(26px) saturate(185%);border:1px solid rgba(255,255,255,.62);border-radius:26px;box-shadow:inset 0 1px 0 rgba(255,255,255,.92),inset 0 -1px 0 rgba(255,255,255,.28),0 18px 42px rgba(49,46,129,.24);animation:jelly .72s cubic-bezier(.22,1.45,.36,1) both}
-header{text-align:center;padding:8px 4px 16px;animation:jelly .7s cubic-bezier(.22,1.45,.36,1) both}
+header{text-align:center;padding:2px 4px 8px;animation:jelly .7s cubic-bezier(.22,1.45,.36,1) both}
 h1{margin:0;font-size:clamp(32px,9vw,48px);color:#fff;text-shadow:0 3px 18px rgba(76,29,149,.45)}
 .sub{margin:9px auto 0;max-width:560px;color:rgba(255,255,255,.96);font-size:14px;line-height:1.65;text-shadow:0 1px 8px rgba(76,29,149,.45)}
 section{scroll-margin-top:16px}
+.funcgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.func{border:0;background:transparent;font:inherit;font-weight:800;font-size:13px;color:#12303a;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0}.func:active{transform:scale(.94)}.fic{width:52px;height:52px;border-radius:18px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;font-weight:900;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 10px 22px rgba(30,41,59,.25)}
+.page{display:none}.page.on{display:block;animation:jelly .55s cubic-bezier(.22,1.45,.36,1) both}
+.totalbar{height:18px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.55);box-shadow:inset 0 2px 6px rgba(15,23,42,.22);margin:14px 0 8px}
+.totalbar>i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#2dd4bf,#3b82f6,#a855f7,#ec4899,#f59e0b);transition:width .6s ease}
 .card{padding:18px;margin:14px 0}
 .card h2{margin:0 0 10px;font-size:20px}
 .card p{line-height:1.7}
-.total{text-align:center;padding:22px 18px}
-.total .num{font-size:52px;font-weight:900;line-height:1.05;background:linear-gradient(90deg,#0f766e,#2563eb,#9333ea,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
+.total{text-align:center;padding:14px 16px}
+.total .num{font-size:42px;font-weight:900;line-height:1.05;background:linear-gradient(90deg,#0f766e,#2563eb,#9333ea,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
 .total .label{font-weight:800;font-size:16px;margin-top:4px}
 .note{font-size:13px;color:#33545f;line-height:1.7}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
@@ -84,27 +88,46 @@ nav#tabbar{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom
 <div class="wrap">
 <header>
 <h1>大白私人网盘</h1>
-<p class="sub">十二家免费网盘统一入口：能直接接入的在这里登录管理，能走 WebDAV 的在这里连接，其余一键打开官方页。文件分别存在各家账号里，互不影响。</p>
+<p class="sub">十二家免费网盘统一管理，上传自动分类分盘。</p>
 </header>
+<div class="page on" id="page-home">
+<div id="loginSlot"></div>
 <div class="glass card total">
 <div class="num">102GB</div>
 <div class="label">免费总容量（12 家合计）</div>
-<p class="note">明细：谷歌云盘 15GB、MEGA 20GB、Filen 10GB、pCloud 10GB、Koofr 10GB、Icedrive 10GB、Box 10GB、Proton Drive 5GB、Sync.com 5GB、Tresorit 3GB、NordLocker 3GB、Internxt 1GB，合计 102GB。<br>注意：12 家容量<b>不互通</b>，不能拼成一个 102GB 的单文件空间；每个文件只能完整存进其中一家，单文件大小也受各家免费规则限制。</p>
+<div class="totalbar"><i id="totalBar"></i></div>
+<div class="note" id="totalText">已用容量登录各网盘后自动统计 · 总容量 102GB</div>
+<p class="note">各家容量不互通，上传自动按类型和剩余空间分配。</p>
 </div>
-<section id="sec-drives">
-<div class="grid" id="driveGrid"></div>
-<div class="glass card" id="detailCard"></div>
-</section>
+<div class="glass card" style="padding:14px">
+<div class="funcgrid">
+<button type="button" class="func" data-func="upload"><span class="fic" style="background:linear-gradient(140deg,#2dd4bf,#2563eb)">↑</span>上传</button>
+<button type="button" class="func" data-func="图片"><span class="fic" style="background:linear-gradient(140deg,#f472b6,#9333ea)">图</span>图片</button>
+<button type="button" class="func" data-func="视频"><span class="fic" style="background:linear-gradient(140deg,#fb923c,#dc2626)">视</span>视频</button>
+<button type="button" class="func" data-func="文档"><span class="fic" style="background:linear-gradient(140deg,#38bdf8,#6366f1)">文</span>文档</button>
+<button type="button" class="func" data-func="安装包"><span class="fic" style="background:linear-gradient(140deg,#34d399,#0d9488)">包</span>安装包</button>
+<button type="button" class="func" data-func="压缩包"><span class="fic" style="background:linear-gradient(140deg,#fbbf24,#f97316)">压</span>压缩包</button>
+<button type="button" class="func" data-func="音频"><span class="fic" style="background:linear-gradient(140deg,#a78bfa,#db2777)">音</span>音频</button>
+<button type="button" class="func" data-func="drives"><span class="fic" style="background:linear-gradient(140deg,#67e8f9,#3b82f6)">盘</span>我的网盘</button>
+</div></div>
 <section id="sec-upload">
 <div class="glass card">
-<h2>上传文件</h2>
-<p class="note">当前目标：<b id="uploadTarget">谷歌云盘</b>。先在上方选中网盘并完成登录或连接，再选文件上传；可一次选多个，逐个上传。</p>
+<h2>直接上传</h2>
+<p class="note">选好文件点上传就行：自动分类（图片/视频/文档/安装包/压缩包/音频/其他），自动分配到已登录网盘里剩余空间最合适的，不用你选盘。</p>
 <label class="filepick" for="fileInput">点这里选择文件<div class="note" id="pickedInfo">尚未选择文件</div><input type="file" id="fileInput" multiple></label>
-<div class="btnrow"><button class="btn" id="uploadBtn" type="button">上传到当前网盘</button></div>
+<div class="btnrow"><button class="btn" id="uploadBtn" type="button">上传（自动分类分盘）</button></div>
 <div class="progress" id="uploadProgressWrap"><div class="note" id="uploadProgressText">准备上传…</div><div class="meter"><i id="uploadProgressBar"></i></div></div>
 <div class="status" id="uploadStatus"></div>
 </div>
 </section>
+</div>
+<div class="page" id="page-drives">
+<section id="sec-drives">
+<div class="grid" id="driveGrid"></div>
+<div class="glass card" id="detailCard"></div>
+</section>
+</div>
+<div class="page" id="page-files">
 <section id="sec-files">
 <div class="glass card">
 <h2>文件列表</h2>
@@ -115,12 +138,13 @@ nav#tabbar{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom
 </div>
 </section>
 </div>
+</div>
 <div id="toast" role="status"></div>
 <nav id="tabbar" aria-label="底部状态栏">
 <div id="lens"></div>
 <div class="tabbtns">
-<button type="button" data-tab="0" class="active">网盘</button>
-<button type="button" data-tab="1">上传</button>
+<button type="button" data-tab="0" class="active">主页</button>
+<button type="button" data-tab="1">网盘</button>
 <button type="button" data-tab="2">文件</button>
 </div>
 </nav>
@@ -145,6 +169,8 @@ var TAG={google:"可直接接入",filen:"可直接接入",dav:"WebDAV接入",ent
 var current=DRIVES[0],files=[],sortKey="time",sortDir=-1;
 var googleToken="",googleFolderId="",googleEmail="",settingsFileId="";
 var filenClient=null,davUser="",davPass="";
+var usedByDrive={},capBytes={google:15,filen:10,mega:20,pcloud:10,koofr:10,icedrive:10,box:10,proton:5,sync:5,tresorit:3,nordlocker:3,internxt:1};
+function renderTotal(){var used=0;for(var k in usedByDrive)used+=usedByDrive[k]||0;var total=102*1024*1024*1024;var bar=document.getElementById("totalBar"),tx=document.getElementById("totalText");if(bar)bar.style.width=Math.min(100,used/total*100)+"%";if(tx)tx.textContent="已用 "+fmtSize(used)+" / 总容量 102GB（"+(used/total*100).toFixed(1)+"%）· 剩余 "+fmtSize(total-used);}
 var catFilter="全部",favOnly=false,recentOnly=false,dupOnly=false,trashMode=false,organized=false;
 var selectedIds=new Set(),favorites=new Set();
 try{JSON.parse(localStorage.getItem("hippo_favorites")||"[]").forEach(function(k){favorites.add(k);});}catch(e){}
@@ -197,19 +223,14 @@ function renderTopLogin(){
   var old=$("topLogin");if(old)old.remove();
   var div=document.createElement("div");
   div.id="topLogin";div.className="glass";
-  div.innerHTML="<h2 style='margin:0 0 6px'>谷歌登录（主登录）</h2>"+
-  "<p class='note' style='margin:0'>先用谷歌账号登录：收藏、分类等设置会存到你的谷歌云盘，换手机登录同一个账号就都在。其他网盘在谷歌登录后，再逐个绑定使用。</p>"+
+  div.innerHTML="<h2 style='margin:0 0 6px'>用谷歌邮箱登录</h2>"+
+  "<p class='note' style='margin:0'>点一下选你的谷歌邮箱就登录，数据和设置都跟着账号走，换手机登录也在。</p>"+
   "<div class='btnrow' style='justify-content:center'><button class='btn big' type='button' id='topLoginBtn'>"+
-  (googleToken?"已登录"+(googleEmail?"："+esc(googleEmail):"")+"（点此重新登录）":"谷歌登录")+"</button></div>"+
+  (googleToken?"已登录"+(googleEmail?"："+esc(googleEmail):"")+"（点此换账号）":"用谷歌邮箱登录")+"</button></div>"+
   "<div class='status' id='topLoginStatus'>"+(googleToken?"设置已与谷歌云盘同步，收藏和分类换设备也在。":"尚未登录。登录后收藏/分类设置自动同步到谷歌云盘。")+"</div>"+
-  (localStorage.getItem("g_cid")?"":cidStepsHTML());
-  var wrap=document.querySelector(".wrap");
-  wrap.insertBefore(div,wrap.firstChild);
-  $("topLoginBtn").addEventListener("click",function(){
-    if(current.id!=="google")selectDrive("google");
-    $("detailCard").scrollIntoView({behavior:"smooth",block:"center"});
-    setTimeout(googleLogin,350);
-  });
+  "";
+  var slot=$("loginSlot");if(slot)slot.appendChild(div);
+  $("topLoginBtn").addEventListener("click",function(){googleLogin();});
 }
 function renderDrives(){
   $("driveGrid").innerHTML=DRIVES.map(function(d,i){
@@ -224,9 +245,9 @@ function detailHTML(d){
   var head="<h2>"+esc(d.name)+" · "+esc(d.cap)+"</h2><p class='note'>加密方式："+esc(d.enc)+"；接入方式："+TAG[d.type]+"。</p>";
   if(d.type==="google"){
     return head+
-    '<label for="gCid">OAuth 客户端 ID</label>'+
-    '<input type="text" id="gCid" placeholder="粘贴你的谷歌 OAuth 客户端 ID" autocomplete="off" value="'+esc(localStorage.getItem("g_cid")||"")+'">'+
-    cidStepsHTML()+
+    '<details class="steps"><summary>高级设置（一般不用管）</summary><label for="gCid">OAuth 客户端 ID</label>'+
+    '<input type="text" id="gCid" placeholder="已预置时可留空" autocomplete="off" value="'+esc(localStorage.getItem("g_cid")||"")+'">'+
+    cidStepsHTML()+'</details>'+
     '<p class="note">客户端 ID 只保存在这台设备的浏览器里。登录申请三个权限：管理本应用创建的文件（drive.file）、只读查看文件信息与容量（drive.metadata.readonly）、把收藏/分类设置存进应用专属空间（drive.appdata）。文件统一放进「大白私人网盘」文件夹。</p>'+
     '<div class="btnrow"><button class="btn" type="button" data-act="g-login">谷歌登录</button>'+
     '<button class="btn secondary" type="button" data-act="g-refresh">刷新文件</button>'+
@@ -270,7 +291,7 @@ function selectDrive(id,keepFiles){
 $("driveGrid").addEventListener("click",function(ev){
   var btn=ev.target.closest("[data-drive]");if(!btn)return;
   selectDrive(btn.getAttribute("data-drive"));
-  $("detailCard").scrollIntoView({behavior:"smooth",block:"nearest"});
+
 });
 $("detailCard").addEventListener("click",function(ev){
   var btn=ev.target.closest("[data-act]");if(!btn)return;
@@ -300,7 +321,7 @@ function loadGIS(){
 async function googleLogin(){
   var input=$("gCid");
   var cid=input?input.value.trim():(localStorage.getItem("g_cid")||"");
-  if(!cid){toast("请先按创建步骤填写 OAuth 客户端 ID。",true);renderTopLogin();return;}
+  if(!cid){toast("谷歌登录还没配置好，请在网盘页谷歌云盘的高级设置里填一次客户端 ID，之后点一下选邮箱就能登。",true);setTab(1);selectDrive("google");return;}
   localStorage.setItem("g_cid",cid);
   try{
     setStatus("detailStatus","正在加载谷歌登录…");
@@ -319,7 +340,7 @@ async function googleLogin(){
       },
       error_callback:function(){setStatus("detailStatus","谷歌登录窗口被关闭或被拦截，请允许弹窗后重试。",true);}
     });
-    client.requestAccessToken();
+    client.requestAccessToken({prompt:"select_account"});
   }catch(e){setStatus("detailStatus",errText(e),true);}
 }
 async function gFetch(url,opts){
@@ -349,7 +370,7 @@ async function googleQuota(){
   var data=await (await gFetch(GAPI+"/about?fields=storageQuota,user")).json();
   var q=data.storageQuota||{};
   var used=Number(q.usage)||0,limit=Number(q.limit)||0;
-  googleEmail=(data.user&&data.user.emailAddress)||googleEmail;
+  googleEmail=(data.user&&data.user.emailAddress)||googleEmail;usedByDrive.google=used;renderTotal();
   if($("gQuota")){
     $("gQuota").textContent=(googleEmail?googleEmail+" · ":"")+"已用 "+fmtSize(used)+
       (limit?" / 共 "+fmtSize(limit):"")+"（邮箱、相册与云盘共用同一份容量）。";
@@ -542,7 +563,7 @@ function loadFilen(){
   if(window.FilenSDK)return Promise.resolve();
   if(filenPromise)return filenPromise;
   filenPromise=new Promise(function(resolve,reject){
-    var s=document.createElement("script");s.src="https://uixaepzxdjhanupmiguf.supabase.co/functions/v1/hippo-drive/filen.js";s.async=true;
+    var s=document.createElement("script");s.src="filen.js";s.async=true;
     s.onload=function(){
       if(window.FilenSDK)resolve();
       else{filenPromise=null;reject(new Error("filen.js 已加载但没有提供 FilenSDK，请确认同目录文件完整。"));}
@@ -575,7 +596,7 @@ async function filenQuota(){
   try{
     var info=await filenClient.user().info();
     var used=Number(info.storageUsed!=null?info.storageUsed:(info.used!=null?info.used:info.storage))||0;
-    var max=Number(info.storageMax!=null?info.storageMax:(info.maxStorage!=null?info.maxStorage:info.max))||0;
+    usedByDrive.filen=used;renderTotal();var max=Number(info.storageMax!=null?info.storageMax:(info.maxStorage!=null?info.maxStorage:info.max))||0;
     if($("fQuota")){
       $("fQuota").textContent="已用 "+fmtSize(used)+(max?" / 共 "+fmtSize(max):"");
       if(max)$("fQuotaBar").style.width=Math.min(100,used/max*100)+"%";
@@ -630,7 +651,7 @@ async function davFetch(url,method,body,contentType){
   if(contentType)headers["Content-Type"]=contentType;
   var r;
   try{
-    r=await fetch("https://uixaepzxdjhanupmiguf.supabase.co/functions/v1/hippo-drive/api/dav?url="+encodeURIComponent(url),{method:"POST",headers:headers,body:body});
+    r=await fetch("api/dav?url="+encodeURIComponent(url),{method:"POST",headers:headers,body:body});
   }catch(e){throw new Error("连接同源代理 api/dav 失败，请确认本页部署在带代理的服务下后重试。");}
   if(r.status===401||r.status===403)
     throw new Error("WebDAV 认证失败：请核对邮箱和应用专用密码（不要用登录密码），并确认该网盘已开启 WebDAV。");
@@ -709,36 +730,55 @@ $("fileInput").addEventListener("change",function(){
       Array.prototype.reduce.call(fs,function(s,f){return s+f.size;},0)):
     "尚未选择文件";
 });
+function pickDriveFor(file){
+  var cat=categoryOf(file.name);
+  var cands=[];
+  DRIVES.forEach(function(d){
+    var ok=(d.type==="google"&&googleToken)||(d.type==="filen"&&filenClient)||(d.type==="dav"&&davUser&&davPass&&current.id===d.id);
+    if(!ok)return;
+    var remain=capBytes[d.id]*1024*1024*1024-(usedByDrive[d.id]||0);
+    var pref=0;
+    if((cat==="图片"||cat==="视频")&&d.type==="google")pref=3;
+    else if(cat==="文档"&&d.type==="filen")pref=3;
+    else if((cat==="安装包"||cat==="压缩包")&&d.type==="dav")pref=3;
+    else if(d.type==="google")pref=1;
+    cands.push({d:d,remain:remain,pref:pref});
+  });
+  cands=cands.filter(function(c){return c.remain>file.size;});
+  cands.sort(function(a,b){return b.pref-a.pref||b.remain-a.remain;});
+  return cands.length?{drive:cands[0].d,cat:cat}:null;
+}
 $("uploadBtn").addEventListener("click",async function(){
   var picked=Array.prototype.slice.call($("fileInput").files||[]);
-  if(current.type==="entry"){
-    var msg=current.name+" 只能在官方页上传，正在为你打开官方页（详情里也有入口）。";
-    setStatus("uploadStatus",msg,true);toast(msg,true);
-    window.open(current.url,"_blank","noopener");return;
-  }
   if(!picked.length){toast("请先选择要上传的文件。",true);return;}
+  if(!googleToken&&!filenClient&&!(davUser&&davPass)){
+    toast("先用谷歌邮箱登录，登录后就能直接上传。",true);googleLogin();return;
+  }
   var btn=$("uploadBtn");btn.disabled=true;
-  var done=0;
+  var done=0,prev=current;
   try{
     for(var i=0;i<picked.length;i++){
       var file=picked[i];
-      setProgress(0,"正在上传 "+file.name+"（"+(i+1)+"/"+picked.length+"）…");
-      setStatus("uploadStatus","正在上传到 "+current.name+"："+file.name);
+      var pick=pickDriveFor(file);
+      if(!pick)throw new Error(file.name+" 太大，已登录网盘剩余空间都不够，请再登录一家网盘。");
+      current=pick.drive;
+      setProgress(0,"正在上传 "+file.name+"（"+(i+1)+"/"+picked.length+"）");
+      setStatus("uploadStatus","自动分类："+pick.cat+" → 自动分配到 "+current.name+"："+file.name);
       if(current.type==="google")await googleUpload(file);
       else if(current.type==="filen")await filenUpload(file);
       else if(current.type==="dav")await davUpload(file);
       done++;
-      setProgress(100,file.name+" 上传完成（"+done+"/"+picked.length+"）");
+      setProgress(100,file.name+" 已存到 "+current.name+"（"+done+"/"+picked.length+"）");
     }
-    setStatus("uploadStatus","全部上传完成，共 "+done+" 个文件，已刷新列表。");
+    setStatus("uploadStatus","全部上传完成，共 "+done+" 个文件，已自动分类分盘。");
     toast("上传完成，共 "+done+" 个文件。");
     $("fileInput").value="";$("pickedInfo").textContent="尚未选择文件";
-    await refreshCurrent();
+    await refreshCurrent();renderTotal();
   }catch(e){
     setStatus("uploadStatus","上传中断（已完成 "+done+" 个）："+errText(e),true);
     toast("上传失败："+errText(e),true);
   }finally{
-    btn.disabled=false;
+    current=prev;btn.disabled=false;
     setTimeout(function(){setProgress(null);},1600);
   }
 });
@@ -1047,7 +1087,7 @@ $("fileList").addEventListener("click",async function(ev){
   finally{btn.disabled=false;}
 });
 /* 底部液态玻璃状态栏 */
-var SECTIONS=["sec-drives","sec-upload","sec-files"];
+var SECTIONS=["page-home","page-drives","page-files"];
 var tabIndex=0;
 function moveLens(idx,scale){
   var bar=$("tabbar"),lens=$("lens");
@@ -1059,7 +1099,8 @@ function setTab(idx,scroll){
   var btns=document.querySelectorAll(".tabbtns button");
   for(var i=0;i<btns.length;i++)btns[i].className=i===tabIndex?"active":"";
   moveLens(tabIndex,1.06);
-  if(scroll)$(SECTIONS[tabIndex]).scrollIntoView({behavior:"smooth",block:"start"});
+  SECTIONS.forEach(function(id,i){var el=$(id);if(el)el.className="page"+(i===tabIndex?" on":"");});
+  window.scrollTo(0,0);
 }
 (function(){
   var bar=$("tabbar"),lens=$("lens");
@@ -1096,18 +1137,16 @@ function setTab(idx,scroll){
     dragging=false;lens.className="";setTab(tabIndex,false);
   });
   window.addEventListener("resize",function(){moveLens(tabIndex,1.06);});
-  if("IntersectionObserver" in window){
-    var spy=new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if(en.isIntersecting&&!dragging)setTab(SECTIONS.indexOf(en.target.id),false);
-      });
-    },{rootMargin:"-35% 0px -55% 0px"});
-    SECTIONS.forEach(function(id){spy.observe($(id));});
-  }
 })();
+document.querySelectorAll("[data-func]").forEach(function(b){b.addEventListener("click",function(){
+  var f=b.getAttribute("data-func");
+  if(f==="upload"){$("fileInput").click();}
+  else if(f==="drives"){setTab(1);}
+  else{catFilter=f;persistLocalSettings();renderFiles();setTab(2);}
+});});
 /* 初始化 */
 buildFileTools();
-renderTopLogin();
+renderTopLogin();renderTotal();
 selectDrive("google");
 setTab(0,false);
 </script>
